@@ -3,7 +3,11 @@ import { P } from '../data/site'
 
 const links = [['Accueil', 'accueil'], ['À propos', 'apropos'], ['Compétences', 'competences'], ['Projets', 'projets'], ['Parcours', 'parcours'], ['Contact', 'contact']]
 
+<<<<<<< HEAD
 export default function Navbar({ dark, toggle, lang, setLang }) {
+=======
+export default function Navbar({ dark, toggle }) {
+>>>>>>> origin/main
   const [open, setOpen] = useState(false)
   const bar = useRef(null)
   useEffect(() => {
@@ -23,6 +27,7 @@ export default function Navbar({ dark, toggle, lang, setLang }) {
         <ul className="hidden items-center gap-7 md:flex">
           {links.map(([l, id]) => <li key={id}><a href={`#${id}`} className="nl text-sm font-medium transition hover:text-accent">{l}</a></li>)}
         </ul>
+<<<<<<< HEAD
         <div className="flex items-center gap-2 sm:gap-3">
           <div role="group" aria-label="Langue / Language" className="flex rounded-full border border-slate-300 p-0.5 text-xs font-bold dark:border-slate-600">
             {['fr', 'en'].map((l) => (
@@ -38,6 +43,11 @@ export default function Navbar({ dark, toggle, lang, setLang }) {
             </span>
           </button>
           {P.cv ? <a href={P.cv} download className={cvCls}>CV</a> : <span className={`${cvCls} opacity-60`}>CV</span>}
+=======
+        <div className="flex items-center gap-3">
+          <button onClick={toggle} aria-label="Changer de thème" className="rounded-lg px-2 py-1 text-lg">{dark ? '☀️' : '🌙'}</button>
+          {P.cv ? <a href={P.cv} download className={cvCls}>CV</a> : <span className={`${cvCls} opacity-60`} title="CV bientôt disponible">CV</span>}
+>>>>>>> origin/main
           <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="rounded-lg border border-slate-300 px-3 py-2 text-sm md:hidden dark:border-slate-700">☰</button>
         </div>
       </nav>
