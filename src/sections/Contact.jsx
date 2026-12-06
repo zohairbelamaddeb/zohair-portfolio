@@ -37,11 +37,7 @@ export default function Contact() {
       setState({ busy: false, ok: true, msg: '✅ Message envoyé ! Merci, je vous répondrai bientôt.' })
       setV({ name: '', email: '', subject: '', message: '' })
     } catch {
-<<<<<<< HEAD
       setState({ busy: false, ok: false, msg: 'L’envoi direct n’est pas disponible ici : ta messagerie va s’ouvrir avec le message pré-rempli.' })
-=======
-      setState({ busy: false, ok: false, msg: 'Envoi direct impossible : ta messagerie va s’ouvrir avec le message pré-rempli.' })
->>>>>>> origin/main
       location.href = `mailto:${P.email}?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(v.message + '\n\n' + v.name + ' — ' + v.email)}`
     }
   }

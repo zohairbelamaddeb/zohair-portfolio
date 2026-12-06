@@ -7,11 +7,7 @@ export default function Sphere() {
   useEffect(() => {
  const root=ref.current,g=document.createElement('div'),N=84,pts=[],cv=document.createElement('canvas');cv.className='absolute inset-0 size-full';g.appendChild(cv);const cx=cv.getContext('2d');
  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.399963;pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r})}
-<<<<<<< HEAD
  const BC={'HTML5':'#e44d26','CSS3':'#2965f1','JavaScript':'#b8a400','React.js':'#149eca','PHP':'#777bb4','Laravel':'#ff2d20','Spring Boot':'#6db33f','Python':'#3776ab','MySQL':'#00758f','MongoDB':'#47a248','Oracle':'#f80000','Docker':'#2496ed','Git':'#f05032','GitHub':'#24292f','Postman':'#ff6c37','PL/SQL':'#c74634','UML':'#7c3aed','Microservices':'#0ea5e9','Scrum':'#16a34a','Cybersécurité':'#0f766e','Tests':'#f59e0b','Design Patterns':'#ec4899','CI/CD':'#2563eb','API REST':'#0ea5e9','Java':'#e76f00','MariaDB':'#c0765a'};
-=======
- const BC={'HTML5':'#e44d26','CSS3':'#2965f1','JavaScript':'#b8a400','React.js':'#149eca','PHP':'#777bb4','Laravel':'#ff2d20','Spring Boot':'#6db33f','Python':'#3776ab','MySQL':'#00758f','MongoDB':'#47a248','Oracle':'#f80000','Docker':'#2496ed','Git':'#f05032','GitHub':'#24292f','Postman':'#ff6c37','PL/SQL':'#c74634','UML':'#7c3aed','Microservices':'#0ea5e9','Scrum':'#16a34a','Cybersécurité':'#0f766e','Tests':'#f59e0b','Design Patterns':'#ec4899','CI/CD':'#2563eb'};
->>>>>>> origin/main
  const idx=T.map((_,k)=>Math.round(k*N/T.length+1)%N);let hov=-1;
  const els=pts.map((p,i)=>{const k=idx.indexOf(i),el=document.createElement('div');el.className='sp';
   if(k>-1){const t=T[k];p.t=t;p.c=BC[t[0]]||'#7c3aed';

@@ -1,26 +1,17 @@
 import { P } from '../data/site'
 import { useTyping } from '../hooks/useTyping'
 import { Icon } from '../components/ui'
-<<<<<<< HEAD
 import { useLang } from '../LangContext'
 
 const WF = ['Développeur Full Stack', 'Développeur React.js', 'Développeur Laravel & Spring Boot']
 const WE = ['Full Stack Developer', 'React.js Developer', 'Laravel & Spring Boot Developer']
-=======
-
-const WORDS = ['Développeur Full Stack', 'Développeur React.js', 'Développeur Laravel & Spring Boot']
->>>>>>> origin/main
 const socials = [['GitHub', P.github], ['LinkedIn', P.linkedin], ['E-mail', P.email && 'mailto:' + P.email]]
 const k = (t) => <span className="text-purple-500">{t}</span>
 const v = (t) => <span className="text-green-600">{t}</span>
 
 export default function Hero() {
-<<<<<<< HEAD
   const lang = useLang()
   const text = useTyping(lang === 'en' ? WE : WF)
-=======
-  const text = useTyping(WORDS)
->>>>>>> origin/main
   const btn = 'rounded-lg border border-slate-300 px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent dark:border-slate-700'
   return (
     <section id="accueil" className="relative flex min-h-screen items-center overflow-hidden pt-20">

@@ -28,7 +28,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-20;pointer-events:none;b
 .pulse{animation:pu 2.6s ease-in-out infinite}
 @keyframes bl{50%{opacity:0}}.caret{animation:bl 1s steps(1) infinite}
 .nl{position:relative}.nl::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:2px;background:rgb(var(--ac));transform:scaleX(0);transform-origin:left;transition:transform .3s}.nl:hover::after{transform:scaleX(1)}
-<<<<<<< HEAD
 
 .fd{display:block;width:100%;text-align:center;cursor:pointer}
 .fd-box{position:relative;height:124px;width:170px;max-width:100%;margin:0 auto;perspective:700px}
@@ -54,8 +53,5 @@ summary::-webkit-details-marker{display:none}
 .tp::before{content:'';position:absolute;inset:-8% -10%;z-index:-1;background:radial-gradient(closest-side,rgb(var(--ac)/.32),transparent);filter:blur(26px);pointer-events:none}
 .tile{opacity:0;animation:up .45s ease forwards;animation-delay:var(--d,0s)}
 @media(prefers-reduced-motion:reduce){.tile{opacity:1;animation:none}.hs{opacity:1;animation:none}.float,.pulse,.shine,.caret{animation:none}.shine{color:rgb(var(--ac));background:none}}
-=======
-@media(prefers-reduced-motion:reduce){.hs{opacity:1;animation:none}.float,.pulse,.shine,.caret{animation:none}.shine{color:rgb(var(--ac));background:none}}
->>>>>>> origin/main
 .sp{position:absolute;left:50%;top:50%;will-change:transform}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
