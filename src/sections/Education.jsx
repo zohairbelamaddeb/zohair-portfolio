@@ -1,25 +1,39 @@
-import { edu, LG } from '../data/site'
-import { Section, Reveal, card } from '../components/ui'
+import { EDUCATION } from '../data/education'
+import Reveal from '../components/ui/Reveal'
+import Section from '../components/ui/Section'
+import { cardClass } from '../components/ui/styles'
+
+// Logo de l'établissement : vraie image si `logo.src` est renseigné, sinon le sigle
+function Logo({ logo }) {
+  if (logo.src) return <img src={logo.src} alt="" className="size-12 shrink-0 rounded-xl object-contain" />
+  return (
+    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-xs font-extrabold text-accent">
+      {logo.label}
+    </div>
+  )
+}
 
 export default function Education() {
   return (
     <Section id="parcours" eyebrow="Parcours" title="Formation & expérience">
       <ol className="relative ml-3 border-l border-accent/30">
-        {edu.map(([date, title, place, text], i) => (
-          <li key={title} className="relative mb-8 ml-8">
-            <span className="absolute -left-[39px] top-7 size-3.5 rounded-full border-2 border-accent bg-[#f8fbff] dark:bg-[#0a1022]" />
-            <Reveal delay={i * 0.08} className={`${card} flex gap-4`}>
-              {LG[i]?.[1]
-                ? <img src={LG[i][1]} alt="" className="size-12 shrink-0 rounded-xl object-contain" />
-                : <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-xs font-extrabold text-accent">{LG[i]?.[0]}</div>}
+        {EDUCATION.map((item, index) => (
+          <li key={item.title} className="relative mb-8 ml-8">
+            <span className="absolute -left-[39px] top-7 size-3.5 rounded-full border-2 border-accent bg-page" />
+            <Reveal delay={index * 0.08} className={`${cardClass} flex gap-4 p-6`}>
+              <Logo logo={item.logo} />
               <div>
                 <p className="text-xs font-semibold text-accent">
-                  {date.replace(' · En cours', '')}
-                  {/En cours/.test(date) && <span className="ml-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">En cours</span>}
+                  {item.date}
+                  {item.inProgress && (
+                    <span className="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
+                      En cours
+                    </span>
+                  )}
                 </p>
-                <h3 className="mt-1 text-lg font-semibold">{title}</h3>
-                {place && <p className="text-sm text-slate-500">{place}</p>}
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{text}</p>
+                <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+                {item.place && <p className="text-sm text-slate-500">{item.place}</p>}
+                <p className="mt-2 text-sm text-muted">{item.text}</p>
               </div>
             </Reveal>
           </li>
