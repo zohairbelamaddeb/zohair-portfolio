@@ -1,22 +1,56 @@
-# Portfolio — Zohair Belamaddeb (React + Vite + Tailwind CSS)
+# Portfolio de Zohair Belamaddeb
 
-## Lancer en local (Node.js 18+ requis)
+Portfolio personnel de **Zohair Belamaddeb**, étudiant en Génie Informatique et Gouvernance Digitale à l’EST Kénitra et développeur web full stack. Le site présente mon parcours, mes projets et mes compétences en React, Laravel et Java Spring Boot.
+
+Le portfolio propose une interface en français et en anglais, un thème clair/sombre, des galeries d’images pour les projets et un formulaire de contact.
+
+## Technologies
+
+- React 18 et Vite
+- Tailwind CSS 4
+- JavaScript
+
+## Lancer le projet en local
+
+Installez Node.js et npm, puis exécutez :
+
 ```bash
 npm install
-npm run dev        # puis ouvre http://localhost:5173
-npm run build      # version de production (dossier dist)
+npm run dev
 ```
 
-## Personnaliser
-- **Tout le contenu** : `src/data/site.js` (liens, compétences, projets, parcours, qualités, dossiers de compétences).
-- **Ta photo** : remplace `public/photo.jpg` par ta photo (même nom, format carré/portrait de préférence).
-  Avec un PNG détouré (fond transparent), mets `photoMode: 'cutout'` dans `site.js`.
-- **CV** : remplace `public/CV_ZOHAIR_BELAMADDEB.pdf` (même nom).
-- **Captures de projets** : mets l’image dans `public/` et renseigne `img:'/mon-projet.png'` dans le projet (`site.js`).
-- **Liens des projets** : renseigne `demo` et `gh` dans chaque projet.
-- **Traductions (FR/EN)** : `src/data/en.js` (texte français exact → anglais). Si tu changes un texte français, mets à jour sa clé.
-- **Couleur principale** : variable `--ac` dans `src/index.css`.
-- **Envoi du formulaire** : via FormSubmit vers l’e-mail de `site.js`. Au 1er message, un mail d’activation arrive sur cette adresse : clique sur le lien.
+Vite affiche l’adresse locale du site, généralement `http://localhost:5173`.
 
-## Déployer sur Vercel
-Pousse le projet sur GitHub, puis vercel.com → Add New Project → importe le dépôt → Deploy (Vite détecté automatiquement).
+Pour générer et prévisualiser la version de production :
+
+```bash
+npm run build
+npm run preview
+```
+
+## Personnaliser après un fork
+
+Le contenu est séparé des composants pour faciliter les modifications :
+
+| Contenu à modifier | Fichier |
+| --- | --- |
+| Nom, coordonnées, réseaux sociaux, CV et photo | `src/data/profile.js` |
+| Projets, descriptions, technologies, liens et images | `src/data/projects.js` |
+| Compétences | `src/data/skillFolders.js` |
+| Formations et parcours | `src/data/education.js` |
+| Icônes des technologies | `src/data/techIcons.js` |
+| Traductions anglaises | `src/i18n/en.js` |
+| Couleurs et styles globaux | `src/index.css` |
+
+Remplacez aussi les fichiers de `public/` par vos propres images et votre CV. Les captures de chaque projet peuvent être ajoutées à son dossier dans `public/projets/`. Indiquez ensuite leurs chemins dans `images` dans `src/data/projects.js` ; la galerie accepte plusieurs images par projet.
+
+Pour utiliser le formulaire de contact sur votre propre fork, remplacez l’adresse e-mail dans `src/data/profile.js`. L’envoi passe par FormSubmit et nécessite une activation par e-mail lors du premier message.
+
+## Déploiement
+
+Le projet peut être déployé sur Vercel : importez le dépôt GitHub et gardez les réglages Vite détectés automatiquement (`npm run build`, dossier `dist`).
+
+## Contact
+
+- GitHub : [zohairbelamaddeb](https://github.com/zohairbelamaddeb)
+- LinkedIn : [Zohair Belamaddeb](https://www.linkedin.com/in/zohair-belamaddeb-a0546a388)

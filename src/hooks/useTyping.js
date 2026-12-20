@@ -1,19 +1,42 @@
 import { useEffect, useState } from 'react'
 
-const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches
+const TYPE_DELAY = 75
+const DELETE_DELAY = 35
+const HOLD_DELAY = 1600
+const NEXT_WORD_DELAY = 350
 
-// Effet machine à écrire : écrit, efface, passe au mot suivant
+// Effet « machine à écrire » : écrit un mot, le garde un instant, l'efface, puis passe au suivant.
+// Si l'utilisateur a demandé moins d'animations, on affiche simplement le premier mot.
 export function useTyping(words) {
-  const [s, setS] = useState({ i: 0, n: 0, del: false })
+  const [state, setState] = useState(() => ({
+    wordIndex: 0,
+    length: words[0]?.length ?? 0,
+    deleting: false,
+  }))
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const { wordIndex, length, deleting } = state
+
   useEffect(() => {
-    if (reduce) return
-    const w = words[s.i]
-    let d = s.del ? 35 : 75, next
-    if (!s.del && s.n === w.length) { d = 1600; next = { ...s, del: true } }
-    else if (s.del && s.n === 0) { d = 350; next = { i: (s.i + 1) % words.length, n: 0, del: false } }
-    else next = { ...s, n: s.n + (s.del ? -1 : 1) }
-    const t = setTimeout(() => setS(next), d)
-    return () => clearTimeout(t)
-  }, [s, words])
-  return reduce ? words[0] : words[s.i].slice(0, s.n)
+    if (reduceMotion) return undefined
+
+    const word = words[wordIndex % words.length]
+    let delay = deleting ? DELETE_DELAY : TYPE_DELAY
+    let next
+
+    if (!deleting && length >= word.length) {
+      delay = HOLD_DELAY
+      next = { wordIndex, length, deleting: true }
+    } else if (deleting && length === 0) {
+      delay = NEXT_WORD_DELAY
+      next = { wordIndex: (wordIndex + 1) % words.length, length: 0, deleting: false }
+    } else {
+      next = { wordIndex, length: length + (deleting ? -1 : 1), deleting }
+    }
+
+    const timer = setTimeout(() => setState(next), delay)
+    return () => clearTimeout(timer)
+  }, [wordIndex, length, deleting, words, reduceMotion])
+
+  if (reduceMotion) return words[0]
+  return words[wordIndex % words.length].slice(0, length)
 }
